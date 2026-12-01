@@ -1,14 +1,16 @@
 @extends('layouts.app')
-
-@section('content')
+<div class="index">
+    @section('content')
 
     <div class="max-w-6xl mx-auto px-4 py-8">
 
-        <h1 class="text-3xl font-bold text-center mb-8">
-            {{ $startOfMonth->format('Y年n月') }}
-        </h1>
+        <div class="flex justify-center">
+            <h1 class="text-3xl font-bold text-center mb-8 bg-white/80 px-3 py-2 rounded-xl">
+                {{ $startOfMonth->format('Y年n月') }}
+            </h1>
+        </div>
 
-        <div class="grid grid-cols-7 border-l border-t">
+        <div class="grid grid-cols-7 border-l border-t bg-white/80">
 
             <div class="border-r border-b p-3 text-center font-bold">
                 日
@@ -42,15 +44,15 @@
         <div class="grid grid-cols-7 border-l">
             @for ($i = 0; $i < $startOfMonth->dayOfWeek; $i++)
                 <div class="min-h-32 border-r border-b bg-gray-50"></div>
-            @endfor
+                @endfor
 
-            @foreach ($dates as $date)
+                @foreach ($dates as $date)
 
                 @php
-                    $dailyRecords = $studyRecords->filter(function ($studyRecord) use ($date) {
-                        return $studyRecord->study_date == $date->format('Y-m-d');
-                    });
-                    $categories = $dailyRecords->groupBy('category');
+                $dailyRecords = $studyRecords->filter(function ($studyRecord) use ($date) {
+                return $studyRecord->study_date == $date->format('Y-m-d');
+                });
+                $categories = $dailyRecords->groupBy('category');
                 @endphp
 
                 <div class="min-h-32 border-r border-b p-2
@@ -67,21 +69,22 @@
 
                     @foreach ($categories as $category => $records)
 
-                        <p class="text-sm mb-1">
-                            <span class="font-semibold"> {{ $category }}</span>
-                            {{ $records->sum('minutes') }}分
-                        </p>
+                    <p class="text-sm mb-1">
+                        <span class="font-semibold"> {{ $category }}</span>
+                        {{ $records->sum('minutes') }}分
+                    </p>
                     @endforeach
                     @if ($dailyRecords->count() > 0)
-                        <p class="mt-3 pt-2 border-t font-bold text-sm">
-                            合計：{{ $dailyRecords->sum('minutes') }}分
-                        </p>
+                    <p class="mt-3 pt-2 border-t font-bold text-sm">
+                        合計：{{ $dailyRecords->sum('minutes') }}分
+                    </p>
                     @endif
 
                 </div>
-            @endforeach
+                @endforeach
         </div>
     </div>
 
     <a class="w-1/4 bg-blue-400 py-4 px-2 rounded-full text-white text-center block mb-10 justify-center mx-auto" href="{{ route('study-records.index') }}">学習記録一覧に戻る</a>
+</div>
 @endsection

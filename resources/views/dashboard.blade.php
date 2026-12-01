@@ -1,7 +1,8 @@
 @extends('layouts.app')
-
+<div class="index">
 @section('content')
-    <div class="max-full bg-white mb-10">
+
+    <div class="max-full mb-10 bg-white/80">
         <h1 class="text-center text-gray-600 text-xl pt-4">学習記録ダッシュボード</h1>
 
         <div class="rounded-xl p-6 shadow">
@@ -15,10 +16,10 @@
         </div>
     </div>
 
-    <div class="w-1/2 mx-auto mb-12">
+    <div class="w-1/2 mx-auto mb-12 bg-white/80 rounded-xl p-5">
         <h2 class="text-blue-500 text-xl font-bold mb-1">連続学習日数</h2>
 
-        <p class="mb-5">
+        <p class="mb-5 ml-5">
             {{ $streak }}日
         </p>
 
@@ -30,20 +31,20 @@
 
         <h2 class="text-blue-500 text-xl font-bold mt-4 mb-1">今週の目標</h2>
 
-        <p>
+        <p class="ml-5">
             {{ $weeklyGoal }}日
         </p>
 
         <p class="text-blue-500 text-xl font-bold mt-4 mb-1">
             今週の学習日数
-        <p>
+        <p class="ml-5">
             {{ $weeklyStudyDays }}日
         </p>
         </p>
 
         <p class="text-blue-500 text-xl font-bold mt-4 mb-1">
             今週の目標達成率
-        <p>
+        <p class="ml-5">
             {{ $weeklyRate }}%
         </p>
         </p>
@@ -52,7 +53,7 @@
 
         @foreach ($recentStudyRecords as $studyRecord)
             <div>
-                <p class="pb-2">
+                <p class="pb-2 ml-5">
                     {{ $studyRecord->study_date }}
                     {{ $studyRecord->category }}
                     {{ $studyRecord->minutes }}分
@@ -70,5 +71,5 @@
         <a class="w-48 bg-green-400 h-15 py-4 px-4 rounded-full text-white text-center block mb-10 tracking-tighter"
             href="{{ route('calendar') }}">カレンダーを見る</a>
     </div>
-
+</div>
 @endsection

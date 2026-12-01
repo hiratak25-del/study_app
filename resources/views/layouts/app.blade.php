@@ -14,6 +14,7 @@
 <body class="bg-gray-100">
 
     <header class="bg-white shadow">
+        <div class="banner">
         <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
 
             {{-- アプリ名 --}}
@@ -65,6 +66,7 @@
 
             </div>
 
+        </div>
         </div>
     </header>
 

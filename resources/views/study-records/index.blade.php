@@ -1,5 +1,5 @@
 @extends('layouts.app')
-
+<div class="index">
 @section('content')
 
     <h1 class="text-blue-500 text-center font-bold text-3xl mt-5 mb-6">学習記録一覧</h1>
@@ -16,8 +16,8 @@
 
 
 
-    <div class="w-5/6 mx-auto flex gap-8 justify-center mb-10">
-        <table class="w- full border border-collapse text-center">
+    <div class="w-5/6 mx-auto flex gap-8 justify-center mb-10 bg-white/80">
+        <table class="w-full border border-collapse text-center">
             <tr class="border">
                 <th class="border py-2">学習日</th>
                 <th class="border py-2">カテゴリ</th>
@@ -54,5 +54,5 @@
     <div class="mx-auto flex justify-center mb-5">
 {{ $studyRecords->links() }}
 </div>
-
+</div>
 @endsection
