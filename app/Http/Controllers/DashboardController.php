@@ -65,16 +65,16 @@ class DashboardController extends Controller
         $achievementMessage = null;
 
         if ($streak >= 30) {
-            $achievementMessage = '30日連続達成!素晴らしい✨';
+            $achievementMessage = '30日連続達成！素晴らしい✨';
         } 
         elseif ($streak >= 15) {
-            $achievementMessage = '15日連続達成!約半月!これはすごい👏';
+            $achievementMessage = '15日連続達成！約半月！これはすごい👏';
         }
         elseif ($streak >= 7) {
-            $achievementMessage = '7日連続達成!1週間続きましたね☆';
+            $achievementMessage = '7日連続達成！1週間続きましたね☆';
         }
          elseif ($streak >= 3) {
-            $achievementMessage = '3日連続達成です!この調子でで頑張りましょう♪';
+            $achievementMessage = '3日連続達成です！この調子で頑張りましょう♪';
         }
 
         $weeklyGoal = 5;
