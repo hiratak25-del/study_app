@@ -24,7 +24,7 @@
         </p>
 
         @if ($achievementMessage)
-            <p class="bg-blue-200 mb-5 inline-block">
+            <p class="bg-blue-200/80 mb-5 inline-block p-2 rounded-xl">
                 {{ $achievementMessage }}
             </p>
         @endif

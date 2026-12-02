@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\StudyRecord;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class StudyRecordController extends Controller
 {
@@ -12,7 +13,7 @@ class StudyRecordController extends Controller
      */
     public function index()
     {
-        $studyRecords = StudyRecord::where('user_id', auth()->id())
+        $studyRecords = StudyRecord::where('user_id', Auth::id())
             ->orderBy('study_date', 'desc')
             ->orderBy('id', 'desc')
             ->paginate(5);
@@ -50,7 +51,7 @@ class StudyRecordController extends Controller
             'minutes.min' => '学習時間は1分以上で入力してください。',
         ]);
         $studyRecord = StudyRecord::create([
-            'user_id' => auth()->id(),
+            'user_id' => Auth::id(),
             'study_date' => $request->study_date,
             'category' => $request->category,
             'minutes' => $request->minutes,
@@ -72,7 +73,7 @@ class StudyRecordController extends Controller
      */
     public function edit(StudyRecord $studyRecord)
     {
-        if ($studyRecord->user_id !== auth()->id()) {
+        if ($studyRecord->user_id !== Auth::id()) {
             abort(403);
         }
 
@@ -104,7 +105,7 @@ class StudyRecordController extends Controller
                 'minutes.min' => '学習時間は1分以上で入力してください。',
             ]
         );
-        if ($studyRecord->user_id !== auth()->id()) {
+        if ($studyRecord->user_id !== Auth::id()) {
             abort(403);
         }
         $studyRecord->update([
@@ -123,7 +124,7 @@ class StudyRecordController extends Controller
     public function destroy(StudyRecord $studyRecord)
     {
 
-        if ($studyRecord->user_id !== auth()->id()) {
+        if ($studyRecord->user_id !== Auth::id()) {
             abort(403);
         }
 

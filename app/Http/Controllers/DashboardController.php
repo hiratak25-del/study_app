@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\StudyRecord;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class DashboardController extends Controller
 {
@@ -11,19 +12,19 @@ class DashboardController extends Controller
     {
         $studyRecords = StudyRecord::where(
             'user_id',
-            auth()->id()
+            Auth::id()
         )
             ->latest('study_date')
             ->get();
 
-        $recentStudyRecords = StudyRecord::where('user_id', auth()->id())
+        $recentStudyRecords = StudyRecord::where('user_id', Auth::id())
             ->latest('study_date')
             ->take(5)
             ->get();
 
         $monthlyMinutes = StudyRecord::where(
             'user_id',
-            auth()->id()
+            Auth::id()
         )
             ->whereMonth('study_date', now()->month)
             ->whereYear('study_date', now()->year)
@@ -34,7 +35,7 @@ class DashboardController extends Controller
 
         $dates = StudyRecord::where(
             'user_id',
-            auth()->id()
+            Auth::id()
         )
             ->pluck('study_date')
             ->map(function ($date) {
@@ -73,7 +74,7 @@ class DashboardController extends Controller
 
         $weeklyGoal = 5;
 
-        $weeklyRecords = StudyRecord::where('user_id', auth()->id())
+        $weeklyRecords = StudyRecord::where('user_id', Auth::id())
             ->whereDate('study_date', '>=', now()->startOfWeek()->toDateString())
             ->whereDate('study_date', '<=', now()->endOfWeek()->toDateString())
             ->get();
